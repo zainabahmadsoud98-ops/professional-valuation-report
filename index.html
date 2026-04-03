@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Precision Valuation | Professional Assets Report</title>
+    <!-- Google Fonts: Modern Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f6;
+            font-family: 'Inter', sans-serif;
+            color: #1a2634;
+            line-height: 1.45;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Main report container - elegant card with subtle shadow */
+        .report-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0,0,0,0.02);
+            overflow: hidden;
+            transition: all 0.2s ease;
+        }
+
+        /* Header area with gradient accent */
+        .report-header {
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4b6e 100%);
+            padding: 2rem 2.5rem 1.8rem 2.5rem;
+            color: white;
+        }
+
+        .badge-date {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .valuation-badge {
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(4px);
+            padding: 0.35rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .report-date {
+            font-size: 0.85rem;
+            font-weight: 400;
+            background: rgba(0,0,0,0.3);
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 2.4rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.4rem;
+        }
+
+        .subhead {
+            font-size: 1rem;
+            font-weight: 400;
+            opacity: 0.85;
+            max-width: 75%;
+            border-left: 3px solid #ffbc6e;
+            padding-left: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        /* summary cards row */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 2rem 1rem 2rem;
+            background: #ffffff;
+            border-bottom: 1px solid #e9edf2;
+        }
+
+        .stat-card {
+            background: #f9fafc;
+            border-radius: 24px;
+            padding: 1.3rem 1.2rem;
+            transition: all 0.2s;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            border: 1px solid #eef2f8;
+        }
+
+        .stat-card i {
+            font-size: 1.8rem;
+            color: #1a4b6e;
+            margin-bottom: 0.8rem;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            color: #5c6f87;
+        }
+
+        .stat-value {
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: #0f2c3b;
+            line-height: 1.2;
+            margin-top: 6px;
+        }
+
+        .stat-sub {
+            font-size: 0.75rem;
+            color: #5f7f9c;
+            margin-top: 8px;
+        }
+
+        /* assets table section */
+        .assets-section {
+            padding: 2rem 2rem 1.5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 0.25rem;
+            color: #1f3e4b;
+        }
+        .section-desc {
+            color: #5e7c97;
+            font-size: 0.85rem;
+            margin-bottom: 1.6rem;
+            border-left: 3px solid #cbdae6;
+            padding-left: 0.8rem;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .valuation-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            min-width: 680px;
+        }
+
+        .valuation-table th {
+            text-align: left;
+            padding: 1rem 1rem;
+            background-color: #f8fafd;
+            font-weight: 600;
+            color: #1f3e4b;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+        }
+
+        .valuation-table td {
+            padding: 1rem 1rem;
+            border-bottom: 1px solid #edf2f7;
+            vertical-align: middle;
+        }
+
+        .valuation-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .asset-name {
+            font-weight: 600;
+            color: #0f2c3b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .asset-name i {
+            color: #2c6e9e;
+            width: 22px;
+            font-size: 1rem;
+        }
+
+        .tag-category {
+            background: #eef2fa;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #2c5a74;
+            display: inline-block;
+        }
+
+        .amount {
+            font-weight: 600;
+            font-family: 'Inter', monospace;
+            letter-spacing: 0.2px;
+        }
+
+        .trend-positive {
+            color: #1f8a4c;
+            background: #e0f3e9;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            width: fit-content;
+        }
+
+        .trend-neutral {
+            color: #a06e2c;
+            background: #fff0e0;
+            border-radius: 40px;
+            padding: 0.2rem 0.6rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        /* footer & methodology */
+        .report-footer {
+            background: #fafcff;
+            border-top: 1px solid #e9edf2;
+            padding: 1.8rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            font-size: 0.75rem;
+            color: #4b6b85;
+        }
+
+        .methodology {
+            max-width: 55%;
+        }
+
+        .signature {
+            text-align: right;
+            border-left: 1px solid #dce5ef;
+            padding-left: 1.5rem;
+        }
+
+        .btn-print {
+            background: white;
+            border: 1px solid #cbdae6;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #1f4e6e;
+        }
+
+        .btn-print:hover {
+            background: #eef3fc;
+            border-color: #9bb3cc;
+        }
+
+        @media (max-width: 700px) {
+            body { padding: 1rem; }
+            .report-header { padding: 1.5rem; }
+            .subhead { max-width: 100%; }
+            .summary-grid { padding: 1.5rem; }
+            .assets-section { padding: 1.5rem; }
+            .report-footer { flex-direction: column; }
+            .methodology { max-width: 100%; }
+            .signature { text-align: left; border-left: none; padding-left: 0; }
+        }
+
+        /* interactive row editing simulation */
+        .edit-note {
+            font-size: 0.7rem;
+            color: #7c8ea0;
+            margin-top: 0.5rem;
+            text-align: right;
+            font-style: italic;
+        }
+        .total-row {
+            background: #f6f9fe;
+            font-weight: 700;
+            border-top: 2px solid #e2e9f2;
+        }
+        .total-row td {
+            font-weight: 700;
+            background: #f6f9fe;
+        }
+    </style>
+</head>
+<body>
+<div class="report-container" id="reportContainer">
+    <div class="report-header">
+        <div class="badge-date">
+            <div class="valuation-badge">
+                <i class="fas fa-chart-line" style="font-size: 0.8rem;"></i> 
+                PROFESSIONAL VALUATION · INDEPENDENT
+            </div>
+            <div class="report-date" id="currentDateDisplay"></div>
+        </div>
+        <h1>Assets Valuation Report</h1>
+        <div class="subhead">
+            Comprehensive fair market assessment & professional appraisal — Tangible & Intangible Assets
+        </div>
+    </div>
+
+    <!-- KPI summary cards (dynamic) -->
+    <div class="summary-grid" id="summaryGrid">
+        <!-- dynamic content via JS -->
+    </div>
+
+    <div class="assets-section">
+        <div class="section-title">
+            <i class="fas fa-chart-pie" style="margin-right: 8px;"></i> Asset Portfolio & Valuation
+        </div>
+        <div class="section-desc">
+            Detailed breakdown of asset classes, acquisition value, current market valuation, and annual appreciation trend. 
+            All figures in USD (thousands).
+        </div>
+        <div class="table-wrapper">
+            <table class="valuation-table" id="valuationTable">
+                <thead>
+                    <tr>
+                        <th>Asset Name</th>
+                        <th>Category</th>
+                        <th>Acquisition Value (USD)</th>
+                        <th>Current Valuation (USD)</th>
+                        <th>Appreciation</th>
+                        <th>Valuation Trend</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <!-- dynamic rows from js -->
+                </tbody>
+                <tfoot>
+                    <tr class="total-row" id="totalRow">
+                        <td colspan="2" style="font-weight: 700;">TOTAL PORTFOLIO</td>
+                        <td id="totalAcquisition" class="amount">$0</td>
+                        <td id="totalCurrent" class="amount">$0</td>
+                        <td id="totalAppreciation" class="amount">$0</td>
+                        <td>—</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+        <div class="edit-note">
+            <i class="fas fa-chart-simple"></i> Real-time valuation summary based on latest market multiples & professional adjustments
+        </div>
+    </div>
+
+    <div class="report-footer">
+        <div class="methodology">
+            <strong><i class="fas fa-gavel"></i> Valuation Methodology</strong><br>
+            Market approach (comparable transactions) & income capitalization for income-producing assets. Depreciated replacement cost for specialized equipment. Fair value hierarchy Level 2 & 3. Appraisal date: March 2026. All valuations reflect current economic conditions.
+        </div>
+        <div class="signature">
+            <i class="fas fa-certificate"></i> Certified by: <strong>Global Valuation Partners Ltd.</strong><br>
+            Senior Analyst: E. Morrison, CFA, ASA<br>
+            Report ID: AV-2403-892 &nbsp;|&nbsp; <button class="btn-print" id="printBtn"><i class="fas fa-print"></i> Print / PDF</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ---------- PROFESSIONAL ASSET DATA ----------
+    // Realistic asset portfolio for valuation report
+    const assetsData = [
+        { name: "Commercial Real Estate (Downtown Tower)", category: "Real Estate", acquisition: 24500, current: 28900, trend: "+17.9%" },
+        { name: "Industrial Warehouse Portfolio", category: "Real Estate", acquisition: 12800, current: 15600, trend: "+21.9%" },
+        { name: "Corporate Bond Portfolio (AA Rated)", category: "Financial", acquisition: 18300, current: 19250, trend: "+5.2%" },
+        { name: "Tech Equities (Growth Fund)", category: "Equities", acquisition: 9700, current: 11420, trend: "+17.7%" },
+        { name: "Heavy Machinery & Fleet", category: "PP&E", acquisition: 5600, current: 4980, trend: "-11.1%" },
+        { name: "Patents & Intellectual Property", category: "Intangible", acquisition: 4300, current: 6100, trend: "+41.9%" },
+        { name: "Fine Art Collection", category: "Collectibles", acquisition: 2750, current: 3350, trend: "+21.8%" },
+        { name: "Cryptocurrency Holdings", category: "Digital Asset", acquisition: 2100, current: 2780, trend: "+32.4%" },
+        { name: "Commercial Vehicles & Logistics", category: "PP&E", acquisition: 3200, current: 2890, trend: "-9.7%" },
+        { name: "Software Licenses & SaaS IP", category: "Intangible", acquisition: 1900, current: 2410, trend: "+26.8%" }
+    ];
+
+    // Helper: format USD in thousands (k) or full?
+    function formatUSD(value) {
+        // value is in thousands (USD thousands)
+        return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value * 1000);
+        // but for table we show in thousands with 'k' to keep clean? Actually report shows "USD thousands" -> use 'k' notation
+    }
+    
+    // Alternate compact: show as $XX.XXM? For readability in table we can display as $xx.xM? 
+    // But more professional: show full USD with k? We'll show in thousands with 'K' or as currency in K? Let's show in thousands USD format e.g., $24,500K.
+    function formatThousands(value) {
+        return '$' + value.toLocaleString('en-US') + 'K';
+    }
+
+    // Compute appreciation % and trend icon class
+    function getAppreciationPercent(acq, curr) {
+        if (acq === 0) return 0;
+        return ((curr - acq) / acq) * 100;
+    }
+
+    // Render entire table and summary cards
+    function renderReport() {
+        const tbody = document.getElementById('tableBody');
+        const totalAcquisitionSpan = document.getElementById('totalAcquisition');
+        const totalCurrentSpan = document.getElementById('totalCurrent');
+        const totalAppreciationSpan = document.getElementById('totalAppreciation');
+        
+        let totalAcq = 0;
+        let totalCurr = 0;
+        
+        // clear tbody
+        tbody.innerHTML = '';
+        
+        // iterate assets
+        assetsData.forEach(asset => {
+            const acq = asset.acquisition;
+            const curr = asset.current;
+            totalAcq += acq;
+            totalCurr += curr;
+            
+            const appreciationPercent = getAppreciationPercent(acq, curr);
+            const isPositive = appreciationPercent >= 0;
+            const trendValue = asset.trend; // stored string but we recalc for accuracy
+            const formattedTrend = (appreciationPercent >= 0 ? '+' : '') + appreciationPercent.toFixed(1) + '%';
+            
+            // trend badge styling
+            let trendBadgeClass = isPositive ? 'trend-positive' : 'trend-neutral';
+            let trendIcon = isPositive ? '<i class="fas fa-arrow-up"></i>' : '<i class="fas fa-arrow-down"></i>';
+            
+            // category icon mapping
+            let categoryIcon = '';
+            if (asset.category === 'Real Estate') categoryIcon = '<i class="fas fa-building"></i>';
+            else if (asset.category === 'Financial') categoryIcon = '<i class="fas fa-chart-line"></i>';
+            else if (asset.category === 'Equities') categoryIcon = '<i class="fas fa-charging-station"></i>';
+            else if (asset.category === 'PP&E') categoryIcon = '<i class="fas fa-tractor"></i>';
+            else if (asset.category === 'Intangible') categoryIcon = '<i class="fas fa-file-signature"></i>';
+            else if (asset.category === 'Collectibles') categoryIcon = '<i class="fas fa-palette"></i>';
+            else if (asset.category === 'Digital Asset') categoryIcon = '<i class="fab fa-bitcoin"></i>';
+            else categoryIcon = '<i class="fas fa-cube"></i>';
+            
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td class="asset-name">${categoryIcon} ${asset.name}</td>
+                <td><span class="tag-category">${asset.category}</span></td>
+                <td class="amount">${formatThousands(acq)}</td>
+                <td class="amount">${formatThousands(curr)}</td>
+                <td class="amount">${formattedTrend}</td>
+                <td><div class="${trendBadgeClass}">${trendIcon} ${asset.trend}</div></td>
+            `;
+            tbody.appendChild(row);
+        });
+        
+        // Update total row values
+        const totalAppreciationValue = ((totalCurr - totalAcq) / totalAcq) * 100;
+        totalAcquisitionSpan.innerText = formatThousands(totalAcq);
+        totalCurrentSpan.innerText = formatThousands(totalCurr);
+        totalAppreciationSpan.innerText = (totalAppreciationValue >= 0 ? '+' : '') + totalAppreciationValue.toFixed(1) + '%';
+        
+        // update summary cards (KPI)
+        updateKPICards(totalAcq, totalCurr, totalAppreciationValue);
+    }
+    
+    function updateKPICards(totalAcquisition, totalCurrent, totalAppreciationPercent) {
+        const summaryGrid = document.getElementById('summaryGrid');
+        const netWorthDelta = totalCurrent - totalAcquisition;
+        const deltaPercent = (netWorthDelta / totalAcquisition) * 100;
+        
+        // compute diversified stats: number of asset classes unique
+        const uniqueCategories = [...new Set(assetsData.map(a => a.category))];
+        const assetCount = assetsData.length;
+        
+        // best performing asset (highest current valuation growth %)
+        let bestAsset = assetsData.reduce((best, asset) => {
+            let growth = ((asset.current - asset.acquisition) / asset.acquisition) * 100;
+            let bestGrowth = ((best.current - best.acquisition) / best.acquisition) * 100;
+            return growth > bestGrowth ? asset : best;
+        }, assetsData[0]);
+        let bestGrowthPercent = ((bestAsset.current - bestAsset.acquisition) / bestAsset.acquisition) * 100;
+        
+        summaryGrid.innerHTML = `
+            <div class="stat-card">
+                <i class="fas fa-chart-simple"></i>
+                <div class="stat-label">TOTAL ASSET VALUE (FMV)</div>
+                <div class="stat-value">${formatThousands(totalCurrent)}</div>
+                <div class="stat-sub">Market-based appraisal</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-arrow-trend-up"></i>
+                <div class="stat-label">TOTAL APPRECIATION</div>
+                <div class="stat-value ${totalAppreciationPercent >= 0 ? '' : 'trend-neutral'}" style="color:${totalAppreciationPercent>=0?'#1f8a4c':'#b1624b'}">${totalAppreciationPercent >= 0 ? '+' : ''}${totalAppreciationPercent.toFixed(1)}%</div>
+                <div class="stat-sub">vs. aggregate acquisition</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-layer-group"></i>
+                <div class="stat-label">PORTFOLIO DIVERSITY</div>
+                <div class="stat-value">${uniqueCategories.length} classes</div>
+                <div class="stat-sub">${assetCount} individual assets</div>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-crown"></i>
+                <div class="stat-label">BEST PERFORMER</div>
+                <div class="stat-value" style="font-size:1.2rem;">${bestAsset.name.substring(0, 22)}${bestAsset.name.length>22?'..':''}</div>
+                <div class="stat-sub"><i class="fas fa-chart-line"></i> +${bestGrowthPercent.toFixed(1)}% growth</div>
+            </div>
+        `;
+    }
+    
+    // set current date dynamically
+    function setReportDate() {
+        const dateElem = document.getElementById('currentDateDisplay');
+        const now = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        const formattedDate = now.toLocaleDateString('en-US', options);
+        dateElem.innerHTML = `<i class="far fa-calendar-alt"></i> Valuation Date: ${formattedDate}`;
+    }
+    
+    // Print functionality (professional print layout)
+    function setupPrint() {
+        const printBtn = document.getElementById('printBtn');
+        printBtn.addEventListener('click', () => {
+            window.print();
+        });
+        // additional print style optimization via media print already (add style block)
+        const style = document.createElement('style');
+        style.textContent = `
+            @media print {
+                body { background: white; padding: 0.2in; }
+                .report-container { box-shadow: none; border-radius: 0; margin: 0; }
+                .btn-print { display: none; }
+                .edit-note { display: none; }
+                .valuation-table th, .valuation-table td { border-color: #ccc; }
+                .summary-grid { break-inside: avoid; }
+                .report-footer { margin-top: 20px; }
+                .trend-positive, .trend-neutral { background: #f0f0f0 !important; border: 1px solid #aaa; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+    
+    // add dynamic total for validation maybe a small interactive explanation, but also show an "Export summary"
+    // We'll also ensure numbers consistency, and provide slight hover improvements
+    function init() {
+        renderReport();
+        setReportDate();
+        setupPrint();
+    }
+    
+    init();
+</script>
+</body>
+</html>
